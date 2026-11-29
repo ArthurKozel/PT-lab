@@ -1,0 +1,101 @@
+body {
+    margin: 0;
+    padding: 12px;
+    font-family: Arial;
+    font-size: 14px;
+    background: #f5f5f5;
+}
+
+header, section, footer {
+    max-width: 960px;
+    margin: 0 auto 12px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #ccc;
+}
+
+h1, h2, h3, p, dl, form {
+    margin: 0 0 10px;
+}
+
+nav a {
+    margin-right: 12px;
+}
+
+.orders-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+    .orders-list article {
+        padding: 10px;
+        border: 1px solid #ccc;
+        background: #fafafa;
+    }
+
+dt {
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+dd {
+    margin: 0;
+}
+
+label {
+    display: block;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+    margin-top: 4px;
+    border: 1px solid #bbb;
+    font-family: inherit;
+}
+
+    input[readonly] {
+        background: #eee;
+    }
+
+fieldset {
+    border: 1px solid #ccc;
+    margin: 10px 0;
+    padding: 10px;
+}
+
+button, a.btn {
+    display: inline-block;
+    margin-top: 8px;
+    margin-right: 6px;
+    padding: 6px 10px;
+    border: 1px solid #999;
+    background: #eee;
+    color: #000;
+    text-decoration: none;
+}
+
+.create-order-screen,
+.edit-order-screen,
+.details-payment,
+.error-screen {
+    display: none;
+}
+
+    .create-order-screen:target,
+    .edit-order-screen:target,
+    .details-payment:target,
+    .error-screen:target {
+        display: block;
+    }
+
+body:has(#create-order-section:target) .home-screen,
+body:has(#change-order-section:target) .home-screen,
+body:has(#order-details-section:target) .home-screen,
+body:has(#error-screen-section:target) .home-screen {
+    display: none;
+}

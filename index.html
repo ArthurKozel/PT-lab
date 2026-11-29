@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>АИС «Ремонт помещений»</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="site-brand">
+            <h1>АИС «Ремонт помещений»</h1>
+            <p>Интерфейс управления заказами, расчётом материалов и оплатой</p>
+        </div>
+
+        <nav class="main-nav" aria-label="Основное меню">
+            <a href="#orders-list-section">Список заказов</a>
+            <a href="#create-order-section">Новый заказ</a>
+            <a href="#error-screen-section">Форма ошибки</a>
+        </nav>
+    </header>
+
+
+
+    <section class="home-screen" aria-labelledby="filters-heading">
+        <h2 id="filters-heading">Поиск, фильтрация и сортировка заказов</h2>
+
+        <form action="#" method="get">
+            <label for="search-order">Поиск по номеру, адресу или клиенту</label>
+            <input id="search-order" name="search" type="search" placeholder="Например, №104 или ул. Ленина, 12">
+
+            <label for="filter-status">Статус заказа</label>
+            <select id="filter-status" name="status">
+                <option value="">Все статусы</option>
+                <option value="queued">Поставлен в очередь</option>
+                <option value="paid">Оплачен</option>
+                <option value="completed">Выполнен</option>
+            </select>
+
+            <label for="filter-payment">Способ оплаты</label>
+            <select id="filter-payment" name="payment">
+                <option value="">Любой способ</option>
+                <option value="cash">Наличные мастеру</option>
+                <option value="portable-kassa">Переносная касса</option>
+                <option value="bank-transfer">Банковский перевод</option>
+            </select>
+
+            <label for="sort-orders">Сортировка</label>
+            <select id="sort-orders" name="sort">
+                <option value="date-desc">Сначала новые (хранение до 3 лет)</option>
+                <option value="price-asc">По стоимости: по возрастанию</option>
+                <option value="price-desc">По стоимости: по убыванию</option>
+            </select>
+
+            <button type="submit">Применить фильтры</button>
+            <button type="reset">Сбросить</button>
+        </form>
+    </section>
+
+
+
+
+    <main id="main-content">
+        <section id="orders-list-section" class="home-screen" aria-labelledby="orders-list-heading">
+            <h2 id="orders-list-heading">Список заказов</h2>
+
+            <div class="orders-list">
+                <article aria-labelledby="order-101-title">
+                    <header>
+                        <h3 id="order-101-title">Заказ №101 — Косметический ремонт комнаты</h3>
+                        <p>Статус: <strong>Поставлен в очередь</strong></p>
+                    </header>
+
+                    <dl>
+                        <dt>Адрес</dt>
+                        <dd>ул. Советская, д. 14, кв. 8</dd>
+
+                        <dt>Площадь и вид работ</dt>
+                        <dd>24 м² — выравнивание стен, поклейка обоев, укладка ламината</dd>
+
+                        <dt>Стоимость и материалы</dt>
+                        <dd>Предварительная стоимость: 1 850 руб. Предварительный расчёт материалов выполнен (обои, клей, подложка, ламинат)</dd>
+
+                        <dt>Способ оплаты</dt>
+                        <dd>Банковский перевод на счёт организации</dd>
+
+                        <dt>Дата создания</dt>
+                        <dd><time datetime="2026-10-12">12.10.2026</time> (хранится в системе до 3 лет для квартальных и годовых отчётов)</dd>
+                    </dl>
+
+                    <div>
+                        <a href="#order-details-section">Открыть детали и оплату</a>
+                        <a href="#change-order-section">Редактировать заказ</a>
+                        <button type="button">Удалить</button>
+                    </div>
+                </article>
+
+                <article aria-labelledby="order-102-title">
+                    <header>
+                        <h3 id="order-102-title">Заказ №102 — Капитальный ремонт кухни</h3>
+                        <p>Статус: <strong>Оплачен</strong></p>
+                    </header>
+
+                    <dl>
+                        <dt>Адрес</dt>
+                        <dd>пр. Независимости, д. 45, кв. 19</dd>
+
+                        <dt>Площадь и вид работ</dt>
+                        <dd>14 м² — электромонтаж, укладка плитки, монтаж потолка</dd>
+
+                        <dt>Стоимость и материалы</dt>
+                        <dd>Итоговая стоимость после осмотра мастером: 3 400 руб. Чек/счёт-фактура оформлены в системе</dd>
+
+                        <dt>Способ оплаты</dt>
+                        <dd>Наличные мастеру (переданы в кассу по возвращении)</dd>
+
+                        <dt>Дата создания</dt>
+                        <dd><time datetime="2026-09-28">28.09.2026</time></dd>
+                    </dl>
+
+                    <div>
+                        <a href="#order-details-section">Открыть детали и оплату</a>
+                        <a href="#change-order-section">Редактировать заказ</a>
+                        <button type="button">Удалить</button>
+                    </div>
+                </article>
+            </div>
+
+            <div>
+                <button type="button">Загрузить ещё заказы</button>
+            </div>
+        </section>
+
+        <section id="change-order-section" class="edit-order-screen" aria-labelledby="change-order">
+            <h2 id="change-order">Редактировать заказ</h2>
+
+            <form action="#" method="get">
+                <label for="change-address">Изменить адрес</label>
+                <input id="change-address" name="change-address" type="text">
+
+                <label for="change-area">Изменить площадь</label>
+                <input id="change-area" name="change-area" type="text">
+
+                <label for="change-work-type">Изменить тип работы</label>
+                <input id="change-work-type" name="change-work-type" type="text">
+
+                <label for="change-payment-method">Выбрать способ оплаты</label>
+                <select id="change-payment-method" name="change-payment-method">
+                    <option value="cash">Наличные мастеру</option>
+                    <option value="portable-kassa">Переносная касса</option>
+                    <option value="bank-transfer">Банковский перевод</option>
+                </select>
+
+                <button type="submit">Сохранить изменения</button>
+                <a href="#orders-list-section">Отмена и возврат к списку</a>
+            </form>
+        </section>
+
+        <section id="order-details-section" class="details-payment" aria-labelledby="details-and-payment">
+            <h2 id="details-and-payment">Детали и оплата</h2>
+
+            <article aria-label="Полные сведения о заказе №101">
+                <p>Текущий статус: <strong>Поставлен в очередь</strong></p>
+
+                <dl>
+                    <dt>Адрес</dt>
+                    <dd>ул. Советская, д. 14, кв. 8</dd>
+
+                    <dt>Площадь и виды работ</dt>
+                    <dd>24 м² — выравнивание стен, поклейка обоев, укладка ламината</dd>
+
+                    <dt>Материалы и стоимость</dt>
+                    <dd>Предварительный расчёт материалов выполнен; предварительная стоимость — 1 850 руб. Итоговая стоимость после осмотра мастером пока не утверждена.</dd>
+
+                    <dt>Дата создания</dt>
+                    <dd><time datetime="2026-10-12">12.10.2026</time> (хранится в системе до 3 лет)</dd>
+                </dl>
+            </article>
+
+            <form action="#" method="get">
+                <label for="choose-payment-method">Способ оплаты</label>
+                <select id="choose-payment-method" name="choose-payment">
+                    <option value="cash">Наличные мастеру</option>
+                    <option value="portable-kassa">Переносная касса</option>
+                    <option value="bank-transfer">Банковский перевод</option>
+                </select>
+
+                <button type="submit">Подтвердить способ оплаты / оплату</button>
+                <a href="#change-order-section">Перейти к редактированию заказа</a>
+                <a href="#orders-list-section">Назад к списку заказов</a>
+            </form>
+        </section>
+
+        <section id="error-screen-section" class="error-screen" aria-labelledby="error-screen-heading">
+            <h2 id="error-screen-heading">Ошибка выполнения операции</h2>
+
+            <dl>
+                <dt>Сообщение</dt>
+                <dd>Не удалось выполнить действие с заказом. Проверьте введённые данные или повторите попытку позже.</dd>
+
+                <dt>Код ошибки</dt>
+                <dd>ERROR_CODE</dd>
+            </dl>
+
+            <form action="#" method="get">
+                <button type="submit">Повторить попытку</button>
+                <a href="#orders-list-section">Вернуться к списку заказов</a>
+                <a href="#change-order-section">Вернуться к редактированию</a>
+            </form>
+        </section>
+
+        <section id="create-order-section" class="create-order-screen" aria-labelledby="create-order-heading">
+            <h2 id="create-order-heading">Оформление нового заказа</h2>
+
+            <form action="#" method="get">
+                <fieldset>
+                    <legend>Параметры помещения и работ</legend>
+
+                    <label for="new-address">Адрес помещения</label>
+                    <input id="new-address" name="address" type="text" placeholder="г. Минск, ул. Притыцкого, д. 28, кв. 14" required>
+
+                    <label for="new-area">Площадь помещения (м²)</label>
+                    <input id="new-area" name="area" type="number" min="1" step="0.1" placeholder="22.5" required>
+
+                    <label for="new-work-type">Виды ремонтных работ</label>
+                    <textarea id="new-work-type" name="work-type" rows="3" placeholder="Например: поклейка обоев, укладка ламината" required></textarea>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Предварительный расчёт и оплата</legend>
+
+                    <label for="new-materials-note">Предварительный расчёт материалов и стоимости</label>
+                    <input id="new-materials-note" name="materials-note" type="text" placeholder="Будет рассчитан автоматически или уточнён мастером при осмотре" readonly>
+
+                    <label for="new-payment-method">Способ оплаты</label>
+                    <select id="new-payment-method" name="payment-method">
+                        <option value="cash">Наличные мастеру (передача в кассу по возвращении)</option>
+                        <option value="portable-kassa">Переносная касса</option>
+                        <option value="bank-transfer">Банковский перевод на счёт организации</option>
+                    </select>
+                </fieldset>
+
+                <button type="submit">Создать заказ</button>
+                <a href="#orders-list-section">Отмена и возврат к списку</a>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 АИС «Ремонт помещений» — автоматизированная информационная система учёта заказов, расчёта материалов и контроля оплаты.</p>
+        <p>Срок хранения сведений о выполненных заказах в системе — до 3 лет (для формирования квартальных и годовых отчётов).</p>
+        <p>Служба поддержки и диспетчерская: +375 (29) 000-00-00, support@remont-ais.by (Пн–Пт, 09:00–18:00).</p>
+    </footer>
+</body>
+</html>
