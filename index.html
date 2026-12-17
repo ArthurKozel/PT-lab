@@ -13,9 +13,11 @@
             <p>Интерфейс управления заказами, расчётом материалов и оплатой</p>
         </div>
 
+        <div id="user-info" class="user-info"></div>
+
         <nav class="main-nav" aria-label="Основное меню">
             <a href="#orders-list-section">Список заказов</a>
-            <a href="#create-order-section">Новый заказ</a>
+            <a href="#create-order-section" id="nav-create-order">Новый заказ</a>
             <a href="#error-screen-section">Форма ошибки</a>
         </nav>
     </header>
@@ -32,17 +34,11 @@
             <label for="filter-status">Статус заказа</label>
             <select id="filter-status" name="status">
                 <option value="">Все статусы</option>
-                <option value="queued">Поставлен в очередь</option>
-                <option value="paid">Оплачен</option>
-                <option value="completed">Выполнен</option>
             </select>
 
             <label for="filter-payment">Способ оплаты</label>
             <select id="filter-payment" name="payment">
                 <option value="">Любой способ</option>
-                <option value="cash">Наличные мастеру</option>
-                <option value="portable-kassa">Переносная касса</option>
-                <option value="bank-transfer">Банковский перевод</option>
             </select>
 
             <label for="sort-orders">Сортировка</label>
@@ -64,67 +60,8 @@
         <section id="orders-list-section" class="home-screen" aria-labelledby="orders-list-heading">
             <h2 id="orders-list-heading">Список заказов</h2>
 
-            <div class="orders-list">
-                <article aria-labelledby="order-101-title">
-                    <header>
-                        <h3 id="order-101-title">Заказ №101 — Косметический ремонт комнаты</h3>
-                        <p>Статус: <strong>Поставлен в очередь</strong></p>
-                    </header>
+            <div class="orders-list" id="orders-list"></div>
 
-                    <dl>
-                        <dt>Адрес</dt>
-                        <dd>ул. Советская, д. 14, кв. 8</dd>
-
-                        <dt>Площадь и вид работ</dt>
-                        <dd>24 м² — выравнивание стен, поклейка обоев, укладка ламината</dd>
-
-                        <dt>Стоимость и материалы</dt>
-                        <dd>Предварительная стоимость: 1 850 руб. Предварительный расчёт материалов выполнен (обои, клей, подложка, ламинат)</dd>
-
-                        <dt>Способ оплаты</dt>
-                        <dd>Банковский перевод на счёт организации</dd>
-
-                        <dt>Дата создания</dt>
-                        <dd><time datetime="2026-10-12">12.10.2026</time> (хранится в системе до 3 лет для квартальных и годовых отчётов)</dd>
-                    </dl>
-
-                    <div>
-                        <a href="#order-details-section">Открыть детали и оплату</a>
-                        <a href="#change-order-section">Редактировать заказ</a>
-                        <button type="button">Удалить</button>
-                    </div>
-                </article>
-
-                <article aria-labelledby="order-102-title">
-                    <header>
-                        <h3 id="order-102-title">Заказ №102 — Капитальный ремонт кухни</h3>
-                        <p>Статус: <strong>Оплачен</strong></p>
-                    </header>
-
-                    <dl>
-                        <dt>Адрес</dt>
-                        <dd>пр. Независимости, д. 45, кв. 19</dd>
-
-                        <dt>Площадь и вид работ</dt>
-                        <dd>14 м² — электромонтаж, укладка плитки, монтаж потолка</dd>
-
-                        <dt>Стоимость и материалы</dt>
-                        <dd>Итоговая стоимость после осмотра мастером: 3 400 руб. Чек/счёт-фактура оформлены в системе</dd>
-
-                        <dt>Способ оплаты</dt>
-                        <dd>Наличные мастеру (переданы в кассу по возвращении)</dd>
-
-                        <dt>Дата создания</dt>
-                        <dd><time datetime="2026-09-28">28.09.2026</time></dd>
-                    </dl>
-
-                    <div>
-                        <a href="#order-details-section">Открыть детали и оплату</a>
-                        <a href="#change-order-section">Редактировать заказ</a>
-                        <button type="button">Удалить</button>
-                    </div>
-                </article>
-            </div>
 
             <div>
                 <button type="button">Загрузить ещё заказы</button>
@@ -159,22 +96,8 @@
         <section id="order-details-section" class="details-payment" aria-labelledby="details-and-payment">
             <h2 id="details-and-payment">Детали и оплата</h2>
 
-            <article aria-label="Полные сведения о заказе №101">
-                <p>Текущий статус: <strong>Поставлен в очередь</strong></p>
-
-                <dl>
-                    <dt>Адрес</dt>
-                    <dd>ул. Советская, д. 14, кв. 8</dd>
-
-                    <dt>Площадь и виды работ</dt>
-                    <dd>24 м² — выравнивание стен, поклейка обоев, укладка ламината</dd>
-
-                    <dt>Материалы и стоимость</dt>
-                    <dd>Предварительный расчёт материалов выполнен; предварительная стоимость — 1 850 руб. Итоговая стоимость после осмотра мастером пока не утверждена.</dd>
-
-                    <dt>Дата создания</dt>
-                    <dd><time datetime="2026-10-12">12.10.2026</time> (хранится в системе до 3 лет)</dd>
-                </dl>
+            <article id="order-details-content" aria-label="Полные сведения о заказе">
+                <p>Выберите заказ из списка или вызовите app.checkOrder('101') в консоли.</p>
             </article>
 
             <form action="#" method="get">
@@ -251,5 +174,8 @@
         <p>Срок хранения сведений о выполненных заказах в системе — до 3 лет (для формирования квартальных и годовых отчётов).</p>
         <p>Служба поддержки и диспетчерская: +375 (29) 000-00-00, support@remont-ais.by (Пн–Пт, 09:00–18:00).</p>
     </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
