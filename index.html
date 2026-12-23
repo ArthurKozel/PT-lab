@@ -15,6 +15,12 @@
 
         <div id="user-info" class="user-info"></div>
 
+        <form id="login-form" class="login-form">
+            <input id="login-name" name="username" type="text" placeholder="Введите имя (например, Иванов Иван)" required>
+            <button type="submit">Войти</button>
+        </form>
+        <button type="button" id="logout-btn" style="display: none;">Выйти</button>
+
         <nav class="main-nav" aria-label="Основное меню">
             <a href="#orders-list-section">Список заказов</a>
             <a href="#create-order-section" id="nav-create-order">Новый заказ</a>
@@ -27,7 +33,7 @@
     <section class="home-screen" aria-labelledby="filters-heading">
         <h2 id="filters-heading">Поиск, фильтрация и сортировка заказов</h2>
 
-        <form action="#" method="get">
+        <form id="filter-form" action="#" method="get">
             <label for="search-order">Поиск по номеру, адресу или клиенту</label>
             <input id="search-order" name="search" type="search" placeholder="Например, №104 или ул. Ленина, 12">
 
@@ -64,14 +70,16 @@
 
 
             <div>
-                <button type="button">Загрузить ещё заказы</button>
+                <button id="load-more-btn" type="button">Загрузить ещё заказы</button>
             </div>
         </section>
 
         <section id="change-order-section" class="edit-order-screen" aria-labelledby="change-order">
             <h2 id="change-order">Редактировать заказ</h2>
 
-            <form action="#" method="get">
+            <form id="edit-order-form" action="#" method="get">
+                <input id="edit-order-id" type="hidden">
+
                 <label for="change-address">Изменить адрес</label>
                 <input id="change-address" name="change-address" type="text">
 
@@ -100,7 +108,7 @@
                 <p>Выберите заказ из списка или вызовите app.checkOrder('101') в консоли.</p>
             </article>
 
-            <form action="#" method="get">
+            <form id="payment-form" action="#" method="get">
                 <label for="choose-payment-method">Способ оплаты</label>
                 <select id="choose-payment-method" name="choose-payment">
                     <option value="cash">Наличные мастеру</option>
@@ -135,7 +143,7 @@
         <section id="create-order-section" class="create-order-screen" aria-labelledby="create-order-heading">
             <h2 id="create-order-heading">Оформление нового заказа</h2>
 
-            <form action="#" method="get">
+            <form id="create-order-form" action="#" method="get">
                 <fieldset>
                     <legend>Параметры помещения и работ</legend>
 

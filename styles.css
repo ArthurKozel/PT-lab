@@ -79,6 +79,24 @@ button, a.btn {
     text-decoration: none;
 }
 
+
+.login-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.login-form input {
+        max-width: 260px;
+        margin-top: 0;
+}
+
+.login-form button {
+        margin-top: 0;
+}
+
+
 .create-order-screen,
 .edit-order-screen,
 .details-payment,
